@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Mobile Detailing Site</title>
+<meta name="description" content="A sample booking website for a mobile car detailer.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   EDIT THIS PART for each business. Everything on the page
+   (names, prices, days, times) is filled in from here.
+   ============================================================ */
+const SITE = {
+  isSample: true,                       // false hides the sample notices
+  builtBy: "Ethan Perez",
+  builtByLink: "https://github.com/SurgeWindAndFire",
+
+  business: "Your Detailing Co.",
+  headline: "We wash it in your driveway.",
+  intro: "Pick your vehicle, pick a time, and we bring the water, power and supplies to you.",
+  phone: "(713) 555-0142",
+  areas: ["Pasadena", "Deer Park", "Clear Lake", "Southeast Houston"],
+
+  vehicles: [
+    { id: "car",   name: "Car",   extra: 0  },
+    { id: "suv",   name: "SUV",   extra: 25 },
+    { id: "truck", name: "Truck", extra: 35 }
+  ],
+  packages: [
+    { id: "wash", name: "Outside",      price: 60,  hours: "About 1 hour",
+      includes: ["Hand wash and dry", "Wheels and tires", "Windows outside"] },
+    { id: "inside", name: "Inside",     price: 90,  hours: "About 2 hours",
+      includes: ["Full vacuum", "Seats and mats cleaned", "Dash, doors and windows inside"] },
+    { id: "full", name: "Inside and out", price: 140, hours: "About 3 hours",
+      includes: ["Everything in Outside", "Everything in Inside", "Spray wax"] }
+  ],
+  closedDays: [0],                      // 0 = Sunday, 6 = Saturday
+  times: ["8:00 AM", "11:00 AM", "2:00 PM", "5:00 PM"],
+
+  questions: [
+    ["Do I need to be home?", "Only to hand over the keys if we're cleaning the inside. For an outside wash, just leave the vehicle where we can walk around it."],
+    ["What if it rains?", "We'll contact you that morning and move you to the next open time at no charge."],
+    ["When do I pay?", "After the work is done and you've looked it over."]
+  ]
+};
+</script>
+
+<style>
+:root{
+  --paper:#eaf0ef; --card:#ffffff; --ink:#10211f; --muted:#4c605d;
+  --deep:#0c4541; --line:#c3d0cd; --chamois:#f4bd45; --chamois-soft:#fdf0d0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 Archivo,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2{font-stretch:112%;font-weight:750;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,4.4rem)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+a{color:inherit}
+:focus-visible,input:focus-visible + .opt{outline:3px solid var(--deep);outline-offset:3px}
+
+.sample{background:var(--chamois);font-size:.95rem}
+.sample .wrap{padding-top:9px;padding-bottom:9px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
+.brand{font-weight:750;font-stretch:112%;font-size:1.15rem}
+.call{font-weight:600;white-space:nowrap}
+
+.hero{display:grid;grid-template-columns:1fr minmax(0,500px);gap:56px;padding-top:36px;padding-bottom:80px;align-items:start}
+.pitch{position:sticky;top:36px}
+.pitch p{font-size:1.2rem;color:var(--muted);max-width:32ch;margin:22px 0 0}
+.pitch svg{display:block;width:100%;max-width:440px;margin-top:36px;color:var(--deep)}
+
+.book{background:var(--card);border-radius:18px;padding:28px}
+.book h2{font-size:1.5rem;margin-bottom:20px}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{font-weight:650;padding:0;margin-bottom:9px}
+.opts{display:grid;gap:8px}
+.three{grid-template-columns:repeat(3,1fr)} .four{grid-template-columns:repeat(4,1fr)}
+.opts label{position:relative;display:block;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt{display:block;border:1.5px solid var(--line);border-radius:10px;padding:11px 8px;text-align:center;line-height:1.25;height:100%}
+.opt small{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+.opts label:hover .opt{border-color:var(--deep)}
+input:checked + .opt{background:var(--chamois-soft);border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
+.row{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 14px}
+.row b{font-weight:650}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{font-weight:600;font-size:.95rem}
+.fields input{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;color:inherit;background:#fff;border:1.5px solid #84968f;border-radius:10px}
+.wide{grid-column:1/-1}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--line);padding-top:16px;margin:22px 0 14px}
+.total output{font-size:2rem;font-weight:750;font-variant-numeric:tabular-nums}
+button{width:100%;padding:16px;border:0;border-radius:10px;background:var(--deep);color:#fff;font:650 1.1rem Archivo,system-ui,sans-serif;cursor:pointer}
+button:hover{background:#08332f}
+.fine{font-size:.92rem;color:var(--muted);margin:12px 0 0}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0}
+.done dt{color:var(--muted)} .done dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.done h2:focus{outline:none}
+.done .note{background:var(--chamois-soft);border-radius:10px;padding:14px 16px;margin:0 0 18px}
+
+.band{background:var(--deep);color:#fff;padding:72px 0}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:34px}
+.packs h3{font-size:1.25rem;margin:0}
+.packs p{margin:4px 0 14px;color:#bcd6d2}
+.packs ul{margin:0;padding:14px 0 0;list-style:none;border-top:1px solid #3d706b}
+.packs li{padding:4px 0}
+.band .after{margin:32px 0 0;color:#bcd6d2}
+
+.info{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;padding-top:72px;padding-bottom:80px}
+.info ul{list-style:none;padding:0;margin:20px 0 0;font-size:1.2rem}
+.info li{padding:3px 0}
+details{border-bottom:1.5px solid var(--line);padding:15px 0}
+details:first-of-type{margin-top:10px}
+summary{font-weight:650;cursor:pointer}
+details p{margin:9px 0 0;color:var(--muted);max-width:60ch}
+footer{border-top:1.5px solid var(--line);padding:26px 0 40px;color:var(--muted)}
+[hidden]{display:none!important}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:12px;padding-bottom:56px}
+  .pitch{position:static}.pitch svg{display:none}.pitch p{margin-top:14px}
+  .packs,.info{grid-template-columns:1fr}
+}
+@media(max-width:480px){.book{padding:20px 16px}.four{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="sample" data-sample><div class="wrap">Sample site by <a id="by"></a>. This business isn't real, and bookings aren't sent anywhere.</div></div>
+
+<header><div class="wrap">
+  <span class="brand" data-business></span>
+  <a class="call" data-phone></a>
+</div></header>
+
+<main>
+  <div class="wrap hero">
+    <div class="pitch">
+      <h1 id="headline"></h1>
+      <p id="intro"></p>
+      <svg viewBox="0 0 440 170" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path id="shape"/><path id="glass" stroke-width="4"/>
+        <circle cx="112" cy="136" r="25" fill="#f4bd45"/><circle cx="328" cy="136" r="25" fill="#f4bd45"/>
+      </svg>
+    </div>
+
+    <section class="book" id="book" aria-label="Book a detail">
+      <form id="form">
+        <h2>Book a time</h2>
+        <fieldset><legend>Vehicle</legend><div class="opts three" id="vehicles"></div></fieldset>
+        <fieldset><legend>Service</legend><div class="opts" id="packages"></div></fieldset>
+        <fieldset><legend>Day</legend><div class="opts three" id="days"></div></fieldset>
+        <fieldset><legend>Arrival time</legend><div class="opts four" id="times"></div></fieldset>
+        <div class="fields">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label class="wide">Address<input name="address" autocomplete="street-address" required></label>
+        </div>
+        <div class="total"><span>Total</span><output id="total"></output></div>
+        <button>Book this time</button>
+        <p class="fine">Pay after the work is done.</p>
+      </form>
+      <div class="done" id="done" hidden>
+        <h2 tabindex="-1" id="doneTitle"></h2>
+        <dl id="summary"></dl>
+        <p class="note" data-sample>On a live site, the business owner would get these details right away and the customer would get a confirmation.</p>
+        <button type="button" id="again">Book another time</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="band"><div class="wrap">
+    <h2>What you get</h2>
+    <div class="packs" id="packs"></div>
+    <p class="after" id="extras"></p>
+  </div></section>
+
+  <div class="wrap info">
+    <section><h2>Where we go</h2><ul id="areas"></ul></section>
+    <section id="faq"><h2>Common questions</h2></section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span data-business></span> · <a data-phone></a></div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+const SHAPES = {
+  car:   ["M87 136H46q-16 0-16-18 0-22 28-27l56-9 44-39q9-8 22-8h72q14 0 25 9l44 38 62 9q27 4 27 27 0 18-16 18h-41M137 136h166", "M146 80l28-25h36v25zM228 55h22l30 25h-52z"],
+  suv:   ["M87 136H46q-14 0-14-16V88q0-8 6-15l24-35q7-10 20-10h178q13 0 22 9l42 42 62 9q26 4 26 27 0 21-16 21h-43M137 136h166", "M76 76l19-28h45v28zM158 48h48v28h-48zM224 48h34l28 28h-62z"],
+  truck: ["M87 136H42q-14 0-14-16V84h148V44q0-14 14-14h72q13 0 21 10l30 40 72 10q27 4 27 27 0 19-16 19h-43M137 136h166", "M196 80V50h58l22 30z"]
+};
+
+// Page text
+document.title = SITE.business + (SITE.isSample ? " (sample site)" : "");
+$$("[data-business]").forEach(n => n.textContent = SITE.business);
+$$("[data-phone]").forEach(n => { n.textContent = SITE.phone; n.href = "tel:" + SITE.phone.replace(/\D/g, ""); });
+if (!SITE.isSample) $$("[data-sample]").forEach(n => n.hidden = true);
+$("#by").textContent = SITE.builtBy; $("#by").href = SITE.builtByLink;
+$("#headline").textContent = SITE.headline; $("#intro").textContent = SITE.intro;
+SITE.areas.forEach(a => $("#areas").append(el("li", a)));
+SITE.questions.forEach(([q, a]) => { const d = el("details"); d.append(el("summary", q), el("p", a)); $("#faq").append(d); });
+SITE.packages.forEach(p => {
+  const box = el("div"), list = el("ul");
+  p.includes.forEach(i => list.append(el("li", i)));
+  box.append(el("h3", p.name), el("p", `From $${p.price}. ${p.hours}.`), list);
+  $("#packs").append(box);
+});
+$("#extras").textContent = SITE.vehicles.filter(v => v.extra).map(v => `${v.name}: add $${v.extra}`).join(". ") + ".";
+
+// Booking choices
+function choice(group, value, main, sub, checked, row) {
+  const label = el("label"), input = el("input"), box = el("span", "", "opt" + (row ? " row" : ""));
+  Object.assign(input, { type: "radio", name: group, value, defaultChecked: checked, required: true });
+  if (row) { const left = el("span"); left.append(el("b", main), el("small", sub)); box.append(left, el("b", row)); }
+  else { box.append(main); if (sub) box.append(el("small", sub)); }
+  label.append(input, box); return label;
+}
+SITE.vehicles.forEach((v, i) => $("#vehicles").append(choice("vehicle", v.id, v.name, "", i === 0)));
+SITE.packages.forEach((p, i) => $("#packages").append(choice("package", p.id, p.name, p.hours, i === 0, "$" + p.price)));
+SITE.times.forEach((t, i) => $("#times").append(choice("time", t, t, "", i === 0)));
+const day = new Date(); day.setHours(12, 0, 0, 0);
+for (let n = 0, tries = 0; n < 6 && tries < 30; tries++) {
+  day.setDate(day.getDate() + 1);
+  if (SITE.closedDays.includes(day.getDay())) continue;
+  const f = o => day.toLocaleDateString("en-US", o);
+  $("#days").append(choice("day", f({ weekday: "long", month: "long", day: "numeric" }), f({ weekday: "short" }), f({ month: "short", day: "numeric" }), n === 0));
+  n++;
+}
+
+// Price updates as choices change
+const form = $("#form");
+function current() {
+  const d = Object.fromEntries(new FormData(form));
+  d.v = SITE.vehicles.find(v => v.id === d.vehicle);
+  d.p = SITE.packages.find(p => p.id === d.package);
+  d.total = d.v.extra + d.p.price;
+  return d;
+}
+function update() {
+  const d = current();
+  $("#total").textContent = "$" + d.total;
+  $$("#packages label").forEach((l, i) => l.querySelector(".row > b").textContent = "$" + (SITE.packages[i].price + d.v.extra));
+  const s = SHAPES[d.vehicle] || SHAPES.car;
+  $("#shape").setAttribute("d", s[0]); $("#glass").setAttribute("d", s[1]);
+}
+form.addEventListener("change", update); update();
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const d = current();
+  // LIVE SITE: send `d` to the client's booking tool or email here.
+  $("#doneTitle").textContent = "You're booked, " + d.name.trim().split(" ")[0] + ".";
+  $("#summary").replaceChildren();
+  [["When", `${d.day}, ${d.time}`], ["Service", `${d.p.name}, ${d.v.name}`], ["Where", d.address], ["Phone", d.phone], ["Total", "$" + d.total]]
+    .forEach(([k, v]) => $("#summary").append(el("dt", k), el("dd", v)));
+  form.hidden = true; $("#done").hidden = false; $("#doneTitle").focus();
+});
+$("#again").addEventListener("click", () => { form.reset(); update(); $("#done").hidden = true; form.hidden = false; });
+</script>
+</body>
+</html>
