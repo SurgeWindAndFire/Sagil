@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagil | Websites with online booking in Houston</title>
+<meta name="description" content="Simple websites with online booking for mobile detailers and other one-person businesses in the Houston area. Starting at $300.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23443795'/%3E%3Cpath d='M27 9C15 9 10 14 13 19s14 3 14 8-6 6-14 4' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#c5d3b4; --leaf:#f4f6ef; --ink:#1c2618; --muted:#4d5b46;
+  --flower:#443795; --flower-dark:#33286f; --line:#ccd5c1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--leaf);color:var(--ink);font:400 1.125rem/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{line-height:1.05;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,4.5rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+a{color:var(--flower);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--flower);outline-offset:3px;border-radius:4px}
+
+.top{background:var(--sage)}
+header.wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+header a{color:var(--ink);font-weight:600}
+
+.hero{display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:center;padding-top:32px;padding-bottom:72px}
+.hero p{font-size:1.25rem;max-width:34ch;margin-top:24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:650;text-decoration:none;border:2px solid var(--flower);color:var(--flower)}
+.btn.main{background:var(--flower);color:#fff}
+.btn.main:hover{background:var(--flower-dark);border-color:var(--flower-dark)}
+.btn:not(.main):hover{background:#b6c6a3}
+figure{margin:0}
+.phone{height:600px;border:10px solid var(--ink);border-radius:36px;overflow:hidden;background:#eaf0ef}
+.phone iframe{display:block;width:100%;height:100%;border:0}
+figcaption{margin-top:12px;font-size:1rem;text-align:center}
+
+section{padding:80px 0}
+.offer{display:grid;grid-template-columns:1fr 1.25fr;gap:64px}
+.price{font-size:clamp(3.2rem,8vw,5rem);font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:26px}
+.offer .sub{color:var(--muted);margin-top:10px;max-width:32ch}
+.gets{list-style:none;padding:0}
+.gets li{padding:16px 0;border-bottom:1.5px solid var(--line)}
+.gets li:first-child{padding-top:0}
+.gets b{display:block;font-weight:650}
+.gets span{color:var(--muted)}
+
+.how{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:36px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-size:2.4rem;font-weight:700;color:var(--flower);line-height:1;margin-bottom:12px}
+.steps h3{font-size:1.25rem;font-weight:650}
+.steps p{color:var(--muted);margin-top:6px}
+
+.who{max-width:62ch}
+.who p{margin-top:20px}
+
+.contact{background:var(--ink);color:#fff}
+.contact p{margin-top:18px;max-width:46ch;color:#d5dfcc}
+.mail{display:inline-block;margin-top:28px;color:#fff;font-size:clamp(1.4rem,4.4vw,2.4rem);font-weight:650;letter-spacing:-.02em}
+.contact :focus-visible{outline-color:#fff}
+footer{background:var(--ink);color:#d5dfcc;padding-bottom:36px;font-size:1rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:inherit}
+
+@media(max-width:860px){
+  .hero,.offer,.steps{grid-template-columns:1fr}
+  .hero{padding-top:20px;padding-bottom:60px}
+  figure{display:none}
+  .offer{gap:44px}.steps{gap:32px}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <header class="wrap">
+    <span class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#443795"/><path d="M27 9C15 9 10 14 13 19s14 3 14 8-6 6-14 4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+      Sagil
+    </span>
+    <a href="#contact">Contact</a>
+  </header>
+
+  <div class="wrap hero">
+    <div>
+      <h1>Get booked while you're busy working.</h1>
+      <p>I build simple websites with online booking for mobile detailers and other one-person businesses in the Houston area.</p>
+      <div class="actions">
+        <a class="btn main" href="mailto:sagilweb@gmail.com?subject=Website%20for%20my%20business">Email me</a>
+        <a class="btn" href="demo/index.html">Try a sample site</a>
+      </div>
+    </div>
+    <figure>
+      <div class="phone"><iframe id="demo" title="Sample booking site for a mobile detailer" loading="lazy"></iframe></div>
+      <figcaption>A working sample. Try booking a time.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main>
+  <section>
+    <div class="wrap offer">
+      <div>
+        <h2>One price to get started</h2>
+        <p class="price">$300</p>
+        <p class="sub">Half before I start, half when your site goes live. If your job needs more than this, I'll tell you the price before any work begins.</p>
+      </div>
+      <ul class="gets">
+        <li><b>A one-page website</b><span>Your services, prices, photos, service area and contact details.</span></li>
+        <li><b>Online booking</b><span>Customers pick a service and an open time, day or night.</span></li>
+        <li><b>Made for phones</b><span>Easy to read and tap, because that's how most people will find you.</span></li>
+        <li><b>Two rounds of changes</b><span>You look it over and tell me what to fix before it goes live.</span></li>
+        <li><b>Your own web address</b><span>Registered in your name and paid by you, usually around $12 a year.</span></li>
+        <li><b>Updates, if you want them</b><span>$50 a month for changes and upkeep. This is optional.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Tell me about your business</h3><p>Send me your services, prices, hours and a few photos of your work.</p></li>
+        <li><h3>Try your site first</h3><p>I send you a preview link so you can test it on your own phone and ask for changes.</p></li>
+        <li><h3>Start taking bookings</h3><p>Once you approve it, I put it online and show you how to manage your bookings.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="who">
+        <h2>Who you'll work with</h2>
+        <p>I'm Ethan Perez. I have a computer science degree from Texas State University, and I live in the Houston area. Sagil is just me, so the person you talk to is the person who builds your site.</p>
+        <p>Sagil is new, and the detailing site on this page is a sample I made, not a client's. Try it and judge the work for yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Want to see one for your business?</h2>
+      <p>Tell me what you do and how customers book you now. I'll reply with what I'd build and what it would cost.</p>
+      <a class="mail" href="mailto:sagilweb@gmail.com?subject=Website%20for%20my%20business">sagilweb@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>Sagil, Houston, Texas</span>
+  <a href="https://github.com/SurgeWindAndFire">GitHub</a>
+</div></footer>
+
+<script>
+// Only load the demo where the phone frame is shown.
+const frame = document.getElementById("demo");
+const wide = matchMedia("(min-width: 861px)");
+const load = () => { if (wide.matches && !frame.src) frame.src = "demo/index.html"; };
+// Links inside the demo open in a new tab, not inside the small frame.
+frame.addEventListener("load", () => {
+  try { frame.contentDocument.querySelectorAll('a[href^="http"]').forEach(a => a.target = "_blank"); } catch (e) {}
+});
+wide.addEventListener("change", load);
+load();
+</script>
+</body>
+</html>
