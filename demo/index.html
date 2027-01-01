@@ -8,7 +8,8 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..800&family=Funnel+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&text=wash%20me&display=swap" rel="stylesheet">
 
 <script>
 /* ============================================================
@@ -52,153 +53,225 @@ const SITE = {
 
 <style>
 :root{
-  --paper:#eaf0ef; --card:#ffffff; --ink:#10211f; --muted:#4c605d;
-  --deep:#0c4541; --line:#c3d0cd; --chamois:#f4bd45; --chamois-soft:#fdf0d0;
+  --sky:#a9d3ec; --drive:#d3d5d4; --page:#f5f6f6; --ink:#15181b; --muted:#545b61;
+  --paint:#cf2e1c; --line:#c9cdd0;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 Archivo,system-ui,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2{font-stretch:112%;font-weight:750;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.5rem,6.2vw,4.4rem)}
-h2{font-size:clamp(1.6rem,3vw,2.2rem)}
-a{color:inherit}
-:focus-visible,input:focus-visible + .opt{outline:3px solid var(--deep);outline-offset:3px}
-
-.sample{background:var(--chamois);font-size:.95rem}
-.sample .wrap{padding-top:9px;padding-bottom:9px}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
-.brand{font-weight:750;font-stretch:112%;font-size:1.15rem}
-.call{font-weight:600;white-space:nowrap}
-
-.hero{display:grid;grid-template-columns:1fr minmax(0,500px);gap:56px;padding-top:36px;padding-bottom:80px;align-items:start}
-.pitch{position:sticky;top:36px}
-.pitch p{font-size:1.2rem;color:var(--muted);max-width:32ch;margin:22px 0 0}
-.pitch svg{display:block;width:100%;max-width:440px;margin-top:36px;color:var(--deep)}
-
-.book{background:var(--card);border-radius:18px;padding:28px}
-.book h2{font-size:1.5rem;margin-bottom:20px}
-fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
-legend{font-weight:650;padding:0;margin-bottom:9px}
-.opts{display:grid;gap:8px}
-.three{grid-template-columns:repeat(3,1fr)} .four{grid-template-columns:repeat(4,1fr)}
-.opts label{position:relative;display:block;cursor:pointer}
-.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opt{display:block;border:1.5px solid var(--line);border-radius:10px;padding:11px 8px;text-align:center;line-height:1.25;height:100%}
-.opt small{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
-.opts label:hover .opt{border-color:var(--deep)}
-input:checked + .opt{background:var(--chamois-soft);border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
-.row{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 14px}
-.row b{font-weight:650}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fields label{font-weight:600;font-size:.95rem}
-.fields input{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;color:inherit;background:#fff;border:1.5px solid #84968f;border-radius:10px}
-.wide{grid-column:1/-1}
-.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--line);padding-top:16px;margin:22px 0 14px}
-.total output{font-size:2rem;font-weight:750;font-variant-numeric:tabular-nums}
-button{width:100%;padding:16px;border:0;border-radius:10px;background:var(--deep);color:#fff;font:650 1.1rem Archivo,system-ui,sans-serif;cursor:pointer}
-button:hover{background:#08332f}
-.fine{font-size:.92rem;color:var(--muted);margin:12px 0 0}
-.done dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0}
-.done dt{color:var(--muted)} .done dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-.done h2:focus{outline:none}
-.done .note{background:var(--chamois-soft);border-radius:10px;padding:14px 16px;margin:0 0 18px}
-
-.band{background:var(--deep);color:#fff;padding:72px 0}
-.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:34px}
-.packs h3{font-size:1.25rem;margin:0}
-.packs p{margin:4px 0 14px;color:#bcd6d2}
-.packs ul{margin:0;padding:14px 0 0;list-style:none;border-top:1px solid #3d706b}
-.packs li{padding:4px 0}
-.band .after{margin:32px 0 0;color:#bcd6d2}
-
-.info{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;padding-top:72px;padding-bottom:80px}
-.info ul{list-style:none;padding:0;margin:20px 0 0;font-size:1.2rem}
-.info li{padding:3px 0}
-details{border-bottom:1.5px solid var(--line);padding:15px 0}
-details:first-of-type{margin-top:10px}
-summary{font-weight:650;cursor:pointer}
-details p{margin:9px 0 0;color:var(--muted);max-width:60ch}
-footer{border-top:1.5px solid var(--line);padding:26px 0 40px;color:var(--muted)}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.5 "Funnel Sans",system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+h1,h2{font-family:"Funnel Display",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(2.75rem,8.2vw,7rem);max-width:15ch}
+h2{font-size:clamp(2rem,4vw,3.25rem)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
 
-@media(max-width:860px){
-  .hero{grid-template-columns:1fr;gap:28px;padding-top:12px;padding-bottom:56px}
-  .pitch{position:static}.pitch svg{display:none}.pitch p{margin-top:14px}
-  .packs,.info{grid-template-columns:1fr}
+.sample{background:var(--ink);color:#fff;font-size:.9rem}
+.sample .wrap{padding-top:8px;padding-bottom:8px}
+
+.hero{background:linear-gradient(var(--sky) 0 calc(100% - 190px),var(--drive) 0)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0 34px;font-weight:600}
+header a{white-space:nowrap}
+.car{position:relative;width:min(100%,940px);margin:16px 0 0 auto}
+.car svg{display:block;width:100%;overflow:visible}
+.car input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.car:focus-within:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.edge{position:absolute;top:0;bottom:8%;left:var(--clean);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.edge span{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#fff;padding:5px 11px;font-size:.95rem;font-weight:600;white-space:nowrap}
+.start{display:flex;justify-content:space-between;align-items:end;gap:32px;padding:18px 0 34px}
+.start p{max-width:42ch;font-size:1.125rem}
+
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;font-weight:600;margin-bottom:8px}
+.pick{display:flex}
+.pick label,.times label,.days label{position:relative;cursor:pointer}
+label>input[type=radio]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+input[type=radio]:focus-visible + *{outline:3px solid var(--ink);outline-offset:3px;z-index:1;position:relative}
+.pick span{display:block;padding:11px 24px;background:#fff;font-weight:600}
+.pick input:checked + span{background:var(--ink);color:#fff}
+
+.book{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:72px;align-items:start;padding-top:88px;padding-bottom:104px}
+.book h2{margin-bottom:30px}
+.book fieldset + fieldset{margin-top:44px}
+.service{position:relative;display:block;border-top:1px solid var(--line);cursor:pointer}
+.service:last-child{border-bottom:1px solid var(--line)}
+.service>span{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:20px 0;transition:padding .2s,background .2s}
+.service b{font:600 1.6rem/1.15 "Funnel Display",system-ui,sans-serif;letter-spacing:-.02em}
+.service small{grid-column:1/-1;font-size:1rem;color:var(--muted)}
+.service:hover>span{background:#e9ebec}
+.service input:checked + span{background:var(--paint);color:#fff;padding-left:20px;padding-right:20px}
+.service input:checked + span small{color:#fff}
+.days{display:grid;grid-template-columns:repeat(6,1fr)}
+.days span{display:block;padding:10px 0 12px;text-align:center;border-bottom:3px solid var(--line);color:var(--muted)}
+.days b{display:block;font:600 1.9rem/1.1 "Funnel Display",system-ui,sans-serif;color:var(--ink)}
+.days label:hover span{border-color:var(--ink)}
+.days input:checked + span{border-color:var(--paint);color:var(--paint)}
+.days input:checked + span b{color:var(--paint)}
+.times{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:22px;font-size:1.15rem}
+.times span{display:block;padding:8px 0;border-bottom:3px solid transparent}
+.times label:hover span{border-color:var(--line)}
+.times input:checked + span{border-color:var(--paint);color:var(--paint);font-weight:600}
+
+.slip{position:sticky;top:24px;background:#fff;padding:28px}
+.slip h2{font-size:1.75rem;line-height:1.1;margin-bottom:0}
+.total{display:block;font:700 4.5rem/1 "Funnel Display",system-ui,sans-serif;letter-spacing:-.05em;margin:18px 0 20px}
+.field{display:block;font-weight:600;margin-top:14px}
+.field input{display:block;width:100%;margin-top:4px;padding:11px 12px;font:inherit;font-weight:400;color:inherit;background:#fff;border:1px solid #7d858b;border-radius:3px}
+button{width:100%;margin-top:22px;padding:16px;border:0;border-radius:3px;background:var(--ink);color:#fff;font:600 1.1rem "Funnel Sans",system-ui,sans-serif;cursor:pointer}
+button:hover{background:var(--paint)}
+.fine{margin-top:12px;color:var(--muted);font-size:.95rem}
+.slip h2:focus{outline:none}
+.slip dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0}
+.slip dt{color:var(--muted)} .slip dd{font-weight:600;overflow-wrap:anywhere}
+
+.where{background:var(--ink);color:#fff;padding:88px 0}
+.where p{font:600 clamp(1.7rem,4.6vw,3.6rem)/1.12 "Funnel Display",system-ui,sans-serif;letter-spacing:-.03em;color:var(--sky);margin-top:18px;max-width:22ch}
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:72px;padding-top:88px;padding-bottom:96px}
+.faq h3{font-size:1.25rem;font-weight:600}
+.faq div p{color:var(--muted);margin:4px 0 28px;max-width:58ch}
+footer{border-top:1px solid var(--line);padding:24px 0 36px}
+
+@media(max-width:900px){
+  .wrap{padding:0 20px}
+  header{padding:14px 0 16px}
+  .hero{background:linear-gradient(var(--sky) 0 calc(100% - 232px),var(--drive) 0)}
+  h1{max-width:11ch}
+  .car{margin-top:46px}
+  .edge span{top:-34px}.edge{top:-4px}
+  .start{display:block;padding:14px 0 26px}
+  .start fieldset{margin-bottom:16px}
+  .start p{font-size:1.0625rem;margin-bottom:12px}
+  .times{justify-content:space-between;gap:8px;font-size:1rem}
+  .pick label{flex:1;text-align:center}.pick span{padding:11px 0}
+  .book,.faq{grid-template-columns:1fr;gap:44px;padding-top:56px;padding-bottom:64px}
+  .faq{gap:28px}
+  .slip{position:static;margin:0 -20px;padding:28px 20px}
+  .where{padding:60px 0}
+  .days b{font-size:1.5rem}
 }
-@media(max-width:480px){.book{padding:20px 16px}.four{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.service>span{transition:none}}
 </style>
 </head>
 <body>
 
 <div class="sample" data-sample><div class="wrap">Sample site by <a id="by"></a>. This business isn't real, and bookings aren't sent anywhere.</div></div>
 
-<header><div class="wrap">
-  <span class="brand" data-business></span>
-  <a class="call" data-phone></a>
-</div></header>
-
 <main>
-  <div class="wrap hero">
-    <div class="pitch">
-      <h1 id="headline"></h1>
-      <p id="intro"></p>
-      <svg viewBox="0 0 440 170" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path id="shape"/><path id="glass" stroke-width="4"/>
-        <circle cx="112" cy="136" r="25" fill="#f4bd45"/><circle cx="328" cy="136" r="25" fill="#f4bd45"/>
+  <div class="hero"><div class="wrap">
+    <header><span data-business></span><a data-phone></a></header>
+    <h1 id="headline"></h1>
+    <div class="car" id="car">
+      <svg viewBox="40 30 830 270" aria-hidden="true">
+        <defs>
+          <clipPath id="body"><path data-d="body"/><circle class="w1" cy="248" r="46"/><circle class="w2" cy="248" r="46"/></clipPath>
+          <clipPath id="dirty"><rect id="dirtyRect" y="0" width="900" height="330"/></clipPath>
+        </defs>
+        <ellipse cx="455" cy="292" rx="415" ry="9" fill="#15181b" opacity=".28"/>
+        <path d="M110 190H800V246H110z" fill="#15181b"/>
+        <path data-d="body" fill="#cf2e1c"/>
+        <path data-d="shade" fill="#8f1b10"/>
+        <path data-d="shine" fill="none" stroke="#f0786a" stroke-width="5" stroke-linecap="round"/>
+        <path data-d="glass" fill="#1d2b36"/>
+        <path data-d="glare" fill="#56707f"/>
+        <path data-d="lines" fill="none" stroke="#8f1b10" stroke-width="3" stroke-linecap="round"/>
+        <path d="M822 176q24 6 27 24l-34-6z" fill="#fff3cf"/>
+        <path data-d="tail" fill="#7d0f08"/>
+        <g id="wheels"></g>
+        <g clip-path="url(#dirty)"><g clip-path="url(#body)">
+          <path d="M0 0H900V330H0z" fill="#b09671" opacity=".8"/>
+          <g id="mud" fill="#6b5035"></g>
+          <text x="462" y="196" font-family="Caveat,cursive" font-weight="700" font-size="62" fill="#cf2e1c" transform="rotate(-4 540 190)">wash me</text>
+        </g></g>
       </svg>
+      <div class="edge"><span>Drag to wash</span></div>
+      <input type="range" id="wash" min="0" max="100" value="42" aria-label="Wash the car">
     </div>
+    <div class="start">
+      <p id="intro"></p>
+      <fieldset><legend>What do you drive?</legend><div class="pick" id="vehicles"></div></fieldset>
+    </div>
+  </div></div>
 
-    <section class="book" id="book" aria-label="Book a detail">
+  <div class="wrap book" id="book">
+    <div>
+      <h2>Book a wash</h2>
+      <fieldset><legend>Service</legend><div id="packages"></div></fieldset>
+      <fieldset><legend>Day and arrival time</legend><div class="days" id="days"></div><div class="times" id="times" role="group" aria-label="Arrival time"></div></fieldset>
+    </div>
+    <div class="slip">
       <form id="form">
-        <h2>Book a time</h2>
-        <fieldset><legend>Vehicle</legend><div class="opts three" id="vehicles"></div></fieldset>
-        <fieldset><legend>Service</legend><div class="opts" id="packages"></div></fieldset>
-        <fieldset><legend>Day</legend><div class="opts three" id="days"></div></fieldset>
-        <fieldset><legend>Arrival time</legend><div class="opts four" id="times"></div></fieldset>
-        <div class="fields">
-          <label>Name<input name="name" autocomplete="name" required></label>
-          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
-          <label class="wide">Address<input name="address" autocomplete="street-address" required></label>
-        </div>
-        <div class="total"><span>Total</span><output id="total"></output></div>
+        <h2 id="sentence"></h2>
+        <output class="total" id="total"></output>
+        <label class="field">Name<input name="name" autocomplete="name" required></label>
+        <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label class="field">Address<input name="address" autocomplete="street-address" required></label>
         <button>Book this time</button>
         <p class="fine">Pay after the work is done.</p>
       </form>
-      <div class="done" id="done" hidden>
+      <div id="done" hidden>
         <h2 tabindex="-1" id="doneTitle"></h2>
         <dl id="summary"></dl>
-        <p class="note" data-sample>On a live site, the business owner would get these details right away and the customer would get a confirmation.</p>
+        <p class="fine" data-sample>On a live site, the business owner would get these details right away and the customer would get a confirmation.</p>
         <button type="button" id="again">Book another time</button>
       </div>
-    </section>
+    </div>
   </div>
 
-  <section class="band"><div class="wrap">
-    <h2>What you get</h2>
-    <div class="packs" id="packs"></div>
-    <p class="after" id="extras"></p>
-  </div></section>
+  <section class="where"><div class="wrap"><h2>Where we go</h2><p id="areas"></p></div></section>
 
-  <div class="wrap info">
-    <section><h2>Where we go</h2><ul id="areas"></ul></section>
-    <section id="faq"><h2>Common questions</h2></section>
-  </div>
+  <section class="wrap faq"><h2>Common questions</h2><div id="faq"></div></section>
 </main>
 
-<footer><div class="wrap"><span data-business></span> · <a data-phone></a></div></footer>
+<footer><div class="wrap"><span data-business></span>, <a data-phone></a></div></footer>
 
 <script>
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+
+// Side views, drawn in the SVG's 900 x 330 space. Wheels sit at w[0] and w[1].
+const arches = (a, b) => `H${b + 55}A55 55 0 0 0 ${b - 55} 248H${a + 55}A55 55 0 0 0 ${a - 55} 248`;
 const SHAPES = {
-  car:   ["M87 136H46q-16 0-16-18 0-22 28-27l56-9 44-39q9-8 22-8h72q14 0 25 9l44 38 62 9q27 4 27 27 0 18-16 18h-41M137 136h166", "M146 80l28-25h36v25zM228 55h22l30 25h-52z"],
-  suv:   ["M87 136H46q-14 0-14-16V88q0-8 6-15l24-35q7-10 20-10h178q13 0 22 9l42 42 62 9q26 4 26 27 0 21-16 21h-43M137 136h166", "M76 76l19-28h45v28zM158 48h48v28h-48zM224 48h34l28 28h-62z"],
-  truck: ["M87 136H42q-14 0-14-16V84h148V44q0-14 14-14h72q13 0 21 10l30 40 72 10q27 4 27 27 0 19-16 19h-43M137 136h166", "M196 80V50h58l22 30z"]
+  car: { w: [215, 690],
+    body: "M60 232C50 198 56 166 84 156L226 140C290 92 345 68 430 68C512 68 566 92 624 138L762 156C832 166 852 190 852 224Q852 248 834 248" + arches(215, 690) + "H80Q62 248 60 232Z",
+    glass: "M262 138C312 101 356 86 422 85V138ZM436 85C502 86 546 104 588 138H436Z",
+    glare: "M330 138L372 93L392 89L350 138ZM478 138L510 92L524 96L496 138Z",
+    lines: "M429 142V238M262 142Q256 180 272 212M592 142Q606 180 634 200M374 162H402M542 162H570",
+    shine: "M100 168Q420 138 800 178", shade: "M270 226H635V248H270Z", tail: "M61 172L92 168V188L57 192Z" },
+  suv: { w: [205, 700],
+    body: "M58 226L62 118C64 82 82 58 122 52C250 40 420 40 500 46C546 50 574 82 614 128L770 146C836 154 854 182 854 224Q854 248 836 248" + arches(205, 700) + "H78Q58 248 58 226Z",
+    glass: "M104 126L116 82Q120 70 136 69L240 65V126ZM254 64H402V126H254ZM416 64L482 65C520 69 546 96 572 128L416 126Z",
+    glare: "M300 126L340 64H362L322 126ZM458 126L490 67L506 73L478 126Z",
+    lines: "M247 130V200M409 130V238M578 132Q596 180 644 200M354 152H382M526 152H554",
+    shine: "M84 142Q420 134 800 168", shade: "M260 226H645V248H260Z", tail: "M60 134H78V182H59Z" },
+  truck: { w: [200, 710],
+    body: "M48 232V158Q48 146 60 146H324L338 68Q342 48 364 48H500C534 48 550 66 602 130L780 146C842 154 858 182 858 224Q858 248 840 248" + arches(200, 710) + "H66Q48 248 48 232Z",
+    glass: "M360 128L371 78Q373 68 384 68H436V128ZM450 68H498Q512 68 524 82L564 130L450 128Z",
+    glare: "M388 128L414 68H430L404 128ZM484 128L508 73L520 80L498 129Z",
+    lines: "M326 150V238M443 132V238M570 134Q590 180 654 202M388 154H416M530 154H558M62 164H318",
+    shine: "M344 140Q600 136 800 168", shade: "M255 226H655V248H255Z", tail: "M49 160H64V206H49Z" }
 };
+// Mud thrown up from the road: fixed pattern, heavier near the ground.
+for (let i = 0; i < 90; i++) {
+  const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"), up = (i * 37 % 90) / 90;
+  c.setAttribute("cx", 50 + i * 211 % 810); c.setAttribute("cy", 290 - up * up * 150); c.setAttribute("r", 3 + (i * 7 % 11) * (1.3 - up));
+  $("#mud").append(c);
+}
+function drawVehicle(id) {
+  const s = SHAPES[id] || SHAPES.car;
+  $$("[data-d]").forEach(p => p.setAttribute("d", s[p.dataset.d]));
+  $$(".w1").forEach(c => c.setAttribute("cx", s.w[0])); $$(".w2").forEach(c => c.setAttribute("cx", s.w[1]));
+  $("#wheels").innerHTML = s.w.map(x => `<g transform="translate(${x} 248)"><circle r="46" fill="#15181b"/><circle r="30" fill="#d5dade"/>${[0, 72, 144, 216, 288].map(a => `<path d="M-5 -10L-9 -27H9L5 -10Z" fill="#6d767d" transform="rotate(${a + 36})"/>`).join("")}<circle r="6" fill="#15181b"/></g>`).join("");
+}
+function wash() {
+  const n = +$("#wash").value;
+  $("#car").style.setProperty("--clean", n + "%");
+  $("#dirtyRect").setAttribute("x", 40 + 830 * n / 100);
+  $("#wash").setAttribute("aria-valuetext", n + "% clean");
+}
+$("#wash").addEventListener("input", wash); wash();
 
 // Page text
 document.title = SITE.business + (SITE.isSample ? " (sample site)" : "");
@@ -207,33 +280,27 @@ $$("[data-phone]").forEach(n => { n.textContent = SITE.phone; n.href = "tel:" + 
 if (!SITE.isSample) $$("[data-sample]").forEach(n => n.hidden = true);
 $("#by").textContent = SITE.builtBy; $("#by").href = SITE.builtByLink;
 $("#headline").textContent = SITE.headline; $("#intro").textContent = SITE.intro;
-SITE.areas.forEach(a => $("#areas").append(el("li", a)));
-SITE.questions.forEach(([q, a]) => { const d = el("details"); d.append(el("summary", q), el("p", a)); $("#faq").append(d); });
-SITE.packages.forEach(p => {
-  const box = el("div"), list = el("ul");
-  p.includes.forEach(i => list.append(el("li", i)));
-  box.append(el("h3", p.name), el("p", `From $${p.price}. ${p.hours}.`), list);
-  $("#packs").append(box);
-});
-$("#extras").textContent = SITE.vehicles.filter(v => v.extra).map(v => `${v.name}: add $${v.extra}`).join(". ") + ".";
+$("#areas").textContent = new Intl.ListFormat("en-US").format(SITE.areas);
+SITE.questions.forEach(([q, a]) => $("#faq").append(el("h3", q), el("p", a)));
 
-// Booking choices
-function choice(group, value, main, sub, checked, row) {
-  const label = el("label"), input = el("input"), box = el("span", "", "opt" + (row ? " row" : ""));
+// Booking choices. form="form" ties each one to the form, wherever it sits on the page.
+function choice(group, value, checked, parts, cls) {
+  const label = el("label", "", cls), input = el("input"), box = el("span");
   Object.assign(input, { type: "radio", name: group, value, defaultChecked: checked, required: true });
-  if (row) { const left = el("span"); left.append(el("b", main), el("small", sub)); box.append(left, el("b", row)); }
-  else { box.append(main); if (sub) box.append(el("small", sub)); }
-  label.append(input, box); return label;
+  input.setAttribute("form", "form");
+  box.append(...parts); label.append(input, box); return label;
 }
-SITE.vehicles.forEach((v, i) => $("#vehicles").append(choice("vehicle", v.id, v.name, "", i === 0)));
-SITE.packages.forEach((p, i) => $("#packages").append(choice("package", p.id, p.name, p.hours, i === 0, "$" + p.price)));
-SITE.times.forEach((t, i) => $("#times").append(choice("time", t, t, "", i === 0)));
+SITE.vehicles.forEach((v, i) => $("#vehicles").append(choice("vehicle", v.id, i === 0, [v.name])));
+SITE.packages.forEach((p, i) => $("#packages").append(choice("package", p.id, i === 0,
+  [el("b", p.name), el("b", "$" + p.price, "price"), el("small", p.includes.map((t, n) => n ? t[0].toLowerCase() + t.slice(1) : t).join(", ") + ". " + p.hours + ".")], "service")));
+SITE.times.forEach((t, i) => $("#times").append(choice("time", t, i === 0, [t])));
 const day = new Date(); day.setHours(12, 0, 0, 0);
 for (let n = 0, tries = 0; n < 6 && tries < 30; tries++) {
   day.setDate(day.getDate() + 1);
   if (SITE.closedDays.includes(day.getDay())) continue;
   const f = o => day.toLocaleDateString("en-US", o);
-  $("#days").append(choice("day", f({ weekday: "long", month: "long", day: "numeric" }), f({ weekday: "short" }), f({ month: "short", day: "numeric" }), n === 0));
+  $("#days").append(choice("day", f({ weekday: "long", month: "long", day: "numeric" }), n === 0,
+    [f({ weekday: "short" }), el("b", f({ day: "numeric" })), f({ month: "short" })]));
   n++;
 }
 
@@ -248,12 +315,12 @@ function current() {
 }
 function update() {
   const d = current();
+  $("#sentence").textContent = `${d.v.name}, ${d.p.name.toLowerCase()}. ${d.day} at ${d.time}.`;
   $("#total").textContent = "$" + d.total;
-  $$("#packages label").forEach((l, i) => l.querySelector(".row > b").textContent = "$" + (SITE.packages[i].price + d.v.extra));
-  const s = SHAPES[d.vehicle] || SHAPES.car;
-  $("#shape").setAttribute("d", s[0]); $("#glass").setAttribute("d", s[1]);
+  $$(".price").forEach((b, i) => b.textContent = "$" + (SITE.packages[i].price + d.v.extra));
+  drawVehicle(d.vehicle);
 }
-form.addEventListener("change", update); update();
+document.addEventListener("change", e => { if (e.target.type === "radio") update(); }); update();
 
 form.addEventListener("submit", e => {
   e.preventDefault();
