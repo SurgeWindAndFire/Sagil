@@ -38,7 +38,7 @@ const PAGE = {
       link: "https://estelakelley.com/",
       image: "images/estela-kelley.jpg",
       alt: "Estela Kelley's home page, with a banner for the Online Business Woman Academy",
-      about: "A client's website for her podcast, journals and business resources.",
+      about: "A client's website for a podcast, journals and business resources.",
       quote: "",
       quoteBy: "Estela Kelley"
     },
@@ -92,7 +92,7 @@ document.body.insertAdjacentHTML("afterbegin", `
 <div class="top">
   <header class="wrap">
     <span class="logo">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#443795"/><path d="M27 9C15 9 10 14 13 19s14 3 14 8-6 6-14 4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="3" fill="#00616d"/><path d="M27 9C15 9 10 14 13 19s14 3 14 8-6 6-14 4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
       Sagil
     </span>
     <a href="#contact">Contact</a>
